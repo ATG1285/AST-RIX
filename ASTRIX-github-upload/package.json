@@ -1,0 +1,87 @@
+{
+  "name": "ast-rix",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AST RIX - Real-Time Competitive Quiz Platform",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"node --watch server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "icons": "node scripts/make-icons.mjs",
+    "prebuild": "npm run icons",
+    "test": "node --test server/test/*.test.js",
+    "smoke": "node scripts/smoke.mjs",
+    "share": "npx -y localtunnel --port 5173",
+    "share:desktop": "node scripts/share-launcher.mjs",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win --x64",
+    "dist:mac": "npm run build && electron-builder --mac --universal"
+  },
+  "build": {
+    "appId": "com.ast-rix.creator",
+    "productName": "AST RIX Creator",
+    "asar": false,
+    "files": [
+      "desktop/**/*",
+      "server/**/*",
+      "scripts/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/creator.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "build/creator.icns",
+      "category": "public.app-category.education",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "include": "build/installer.nsh"
+    }
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.9.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.0",
+    "electron": "^45.3.3",
+    "electron-builder": "^26.18.0",
+    "vite": "^7.1.0"
+  }
+}

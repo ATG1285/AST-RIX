@@ -1,0 +1,14 @@
+node_modules/
+dist/
+server/public/
+data/
+tools/
+*.db
+*.db-*
+*.log
+share-url.txt
+tunnel-config.json
+.env
+.env.*
+*.exe
+*.blockmap

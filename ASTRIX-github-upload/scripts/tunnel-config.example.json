@@ -1,0 +1,5 @@
+{
+  "provider": "cloudflare-named",
+  "hostname": "quiz.example.com",
+  "tunnelToken": "PASTE_YOUR_CLOUDFLARE_TUNNEL_TOKEN_HERE"
+}
